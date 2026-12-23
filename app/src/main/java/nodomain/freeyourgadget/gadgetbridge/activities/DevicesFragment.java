@@ -36,6 +36,7 @@ import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -120,6 +121,12 @@ public class DevicesFragment extends Fragment implements HeaderShadePage {
         deviceListView = currentView.findViewById(R.id.deviceListView);
         deviceListView.setHasFixedSize(true);
         deviceListView.setLayoutManager(new LinearLayoutManager(currentView.getContext()));
+        // a device card is refreshed for every realtime sample with a heart rate (about once a second while
+        // streaming), and the default change animation cross-fades the whole card each time, which flickers.
+        // Adding, removing and moving cards still animate.
+        if (deviceListView.getItemAnimator() instanceof SimpleItemAnimator itemAnimator) {
+            itemAnimator.setSupportsChangeAnimations(false);
+        }
 
         deviceList = deviceManager.getDevices();
         mGBDeviceAdapter = new GBDeviceAdapterv2(currentView.getContext(), deviceList, deviceActivityHashMap);
