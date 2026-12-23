@@ -34,6 +34,7 @@ import org.slf4j.LoggerFactory
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
+import java.util.IdentityHashMap
 
 /**
  * The selected day as a clock of not-worn, worn, activity, exercise and sleep-stage stretches. Only the rings, the
@@ -41,6 +42,11 @@ import java.time.LocalDateTime
  */
 object TodayWidget : GBWidget<TodayWidget.Data> {
     private val LOG = LoggerFactory.getLogger(TodayWidget::class.java)
+    /**
+     * The longest time a sample covers up to the next one; a longer gap is a gap. The Ultrahuman ring writes a sample about
+     * every 6 minutes (seen up to about 9 minutes apart), so 10 minutes covers its normal spacing but not a real gap.
+     */
+    private const val MAX_SAMPLE_SECONDS = 10 * 60
     private const val LEGEND_ROW_GAP_DP = 4f
     private const val COMPACT_LEGEND_ROW_GAP_DP = 5f
     private const val LARGE_CLOCK_DP = 264f
@@ -231,6 +237,9 @@ object TodayWidget : GBWidget<TodayWidget.Data> {
 
         // Retrieve activity data
         val allActivitySamples = mutableListOf<ActivitySample>()
+        // until when each sample counts, see sampleEnds; worked out per device here, as the samples of all devices are merged
+        // and sorted below, where the next sample of the same device is no longer known
+        val coveredUntil = IdentityHashMap<ActivitySample, Long>()
         val stepSessions = mutableListOf<ActivitySession>()
         var activitySummaries: List<BaseActivitySummary> = emptyList()
 
@@ -239,6 +248,8 @@ object TodayWidget : GBWidget<TodayWidget.Data> {
             for (dev in scope.devices) {
                 val samples = scope.allSamples(dev)
                 allActivitySamples.addAll(samples)
+                val ordered = samples.sortedBy { it.timestamp }
+                sampleEnds(ordered.map { it.timestamp }).forEachIndexed { index, end -> coveredUntil[ordered[index]] = end }
                 stepSessions.addAll(StepAnalysis().calculateStepSessions(samples, emptyList()))
                 deviceIds.add(scope.dbDeviceId(dev))
             }
@@ -260,8 +271,8 @@ object TodayWidget : GBWidget<TodayWidget.Data> {
             ) {
                 continue
             }
-            // Add to day results
-            addActivity(sample.timestamp.toLong(), sample.timestamp.toLong() + 60, sample.kind)
+            // Add to day results, up to the end that was worked out for the sample, else for one minute as before
+            addActivity(sample.timestamp.toLong(), coveredUntil[sample] ?: (sample.timestamp.toLong() + 60), sample.kind)
         }
         for (summary in activitySummaries) {
             addActivity(summary.startTime.time / 1000, summary.endTime.time / 1000, ActivityKind.EXERCISE)
@@ -291,6 +302,18 @@ object TodayWidget : GBWidget<TodayWidget.Data> {
         return segments
             .map { it.copy(start = secondOfDay(it.start.toLong(), scope), end = secondOfDay(it.end.toLong(), scope)) }
             .filter { it.end > it.start } to activityTimestamps.values.toSet()
+    }
+
+    /**
+     * Until when each sample of one device counts, for the [timestamps] of its samples in time order, in epoch seconds:
+     * a minute, or up to the next sample when that comes within [MAX_SAMPLE_SECONDS]. Devices that store a sample every
+     * few minutes (the Ultrahuman ring about every 6) would otherwise show a sixth of their sleep. Samples less than a
+     * minute apart and gaps longer than the maximum count one minute, as before, so devices that store a sample every
+     * minute are unchanged.
+     */
+    internal fun sampleEnds(timestamps: List<Int>): List<Long> = timestamps.mapIndexed { index, timestamp ->
+        val gap = timestamps.getOrNull(index + 1)?.minus(timestamp)
+        timestamp.toLong() + if (gap != null && gap in 60..MAX_SAMPLE_SECONDS) gap else 60
     }
 
     /**
