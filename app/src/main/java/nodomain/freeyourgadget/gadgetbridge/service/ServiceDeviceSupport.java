@@ -18,6 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.service;
 
+import android.app.PendingIntent;
 import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.hardware.usb.UsbAccessory;
@@ -38,6 +39,7 @@ import java.util.UUID;
 import nodomain.freeyourgadget.gadgetbridge.activities.appmanager.config.DynamicAppConfig;
 import nodomain.freeyourgadget.gadgetbridge.capabilities.loyaltycards.LoyaltyCard;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCameraRemote;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.install.InstallSession;
 import nodomain.freeyourgadget.gadgetbridge.model.Alarm;
@@ -570,6 +572,13 @@ public class ServiceDeviceSupport implements DeviceSupport {
             return;
         }
         delegate.onSendWatchAppMessage(appId, payload);
+    }
+
+    @Override
+    public void onHeartRateQuery(@NonNull final PendingIntent reply, final boolean fresh, @NonNull final HeartRateQueryNames names) {
+        // Not dropped by checkBusy while the device is busy: the app that asked waits for exactly one answer.
+        // The device support answers with what it can, the ring with BUSY while it is occupied with a heart scan or breathing.
+        delegate.onHeartRateQuery(reply, fresh, names);
     }
 
     @Override

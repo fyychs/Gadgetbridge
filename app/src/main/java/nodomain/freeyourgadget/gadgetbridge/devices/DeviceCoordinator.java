@@ -817,6 +817,12 @@ public interface DeviceCoordinator {
      */
     boolean supportsWatchAppMessages(@NonNull final GBDevice device);
 
+    /**
+     * Returns true if the device support can take a new heart rate reading when another app asks for it, see
+     * {@link EventHandler#onHeartRateQuery}. A device that can't answers such a query with the latest stored heart rate.
+     */
+    boolean supportsHeartRateQuery(@NonNull final GBDevice device);
+
     boolean supportsCachedAppManagement(@NonNull final GBDevice device);
     boolean supportsInstalledAppManagement(@NonNull final GBDevice device);
     boolean supportsWatchfaceManagement(@NonNull final GBDevice device);

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat
+        android:icon="@drawable/ic_heartrate"
+        android:defaultValue="false"
+        android:key="third_party_apps_heart_rate"
+        android:layout="@layout/preference_checkbox"
+        android:summary="@string/third_party_apps_heart_rate_summary"
+        android:title="@string/third_party_apps_heart_rate_title" />
+    <!-- the summary is the last app that asked and when, see HeartRateLastRequest -->
+    <Preference
+        android:icon="@drawable/ic_smartphone"
+        android:key="third_party_apps_heart_rate_last"
+        android:persistent="false"
+        android:selectable="false"
+        android:title="@string/third_party_apps_heart_rate_last_title" />
+</androidx.preference.PreferenceScreen>

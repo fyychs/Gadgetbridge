@@ -28,6 +28,7 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,6 +53,9 @@ import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.database.PeriodicDbExporter;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceManager;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryHandler;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateResponder;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.CallSpec;
 import nodomain.freeyourgadget.gadgetbridge.model.DeviceService;
@@ -76,6 +80,15 @@ public class IntentApiReceiver extends BroadcastReceiver {
     public static final String COMMAND_TRIGGER_DATABASE_EXPORT = "nodomain.freeyourgadget.gadgetbridge.command.TRIGGER_DATABASE_EXPORT";
     public static final String COMMAND_TRIGGER_ZIP_EXPORT = "nodomain.freeyourgadget.gadgetbridge.command.TRIGGER_ZIP_EXPORT";
     public static final String COMMAND_SEND_WATCH_APP_MESSAGE = "nodomain.freeyourgadget.gadgetbridge.command.SEND_WATCH_APP_MESSAGE";
+    /// Asks for the heart rate of a device. The answer goes only through the PendingIntent extra of the asking app, see
+    /// {@link HeartRateQueryHandler}. It needs the global switch of the Intent API and the switch of the device.
+    public static final String COMMAND_HEART_RATE_QUERY = "nodomain.freeyourgadget.gadgetbridge.command.HEART_RATE_QUERY";
+    /// Asks for the devices that may be asked for the heart rate. The answer holds no health data.
+    public static final String COMMAND_DEVICES_QUERY = "nodomain.freeyourgadget.gadgetbridge.command.DEVICES_QUERY";
+    /// An alias of {@link #COMMAND_HEART_RATE_QUERY} for the heart rate query of the Ultrahuman support, with its own extras
+    /// (see {@link HeartRateQueryNames#LEGACY_ULTRAHUMAN}). Other apps already send it. It can be dropped together with its
+    /// case and its entry in the intent filter.
+    public static final String COMMAND_LEGACY_ULTRAHUMAN_HEART_RATE_QUERY = "nodomain.freeyourgadget.gadgetbridge.ultrahuman.action.HEART_RATE_QUERY";
     public static final String COMMAND_DEBUG_SEND_NOTIFICATION = "nodomain.freeyourgadget.gadgetbridge.command.DEBUG_SEND_NOTIFICATION";
     public static final String COMMAND_DEBUG_INCOMING_CALL = "nodomain.freeyourgadget.gadgetbridge.command.DEBUG_INCOMING_CALL";
     public static final String COMMAND_DEBUG_END_CALL = "nodomain.freeyourgadget.gadgetbridge.command.DEBUG_END_CALL";
@@ -93,6 +106,19 @@ public class IntentApiReceiver extends BroadcastReceiver {
     public static final String EXTRA_DEVICE = "device";
 
     private static final String MAC_ADDR_PATTERN = "^([0-9A-F]{2}:){5}[0-9A-F]{2}$";
+
+    // decides and answers the heart rate and device queries, so that this class only routes them
+    private final HeartRateQueryHandler heartRateQueryHandler;
+
+    public IntentApiReceiver() {
+        this(new HeartRateQueryHandler(HeartRateResponder.shared()));
+    }
+
+    // lets a test hand in a handler with a responder that runs on the calling thread
+    @VisibleForTesting
+    IntentApiReceiver(@NonNull final HeartRateQueryHandler heartRateQueryHandler) {
+        this.heartRateQueryHandler = heartRateQueryHandler;
+    }
 
     @Override
     public void onReceive(final Context context, final Intent intent) {
@@ -188,6 +214,21 @@ public class IntentApiReceiver extends BroadcastReceiver {
                 deviceService.onSendWatchAppMessage(appId, payload.getBytes(StandardCharsets.UTF_8));
                 break;
             }
+
+            case COMMAND_HEART_RATE_QUERY:
+                // the switches are looked at by the handler, not here as for the other commands: an app that is not allowed
+                // still gets an answer that says so (DISABLED), without any health data
+                heartRateQueryHandler.onHeartRateQuery(context, intent, HeartRateQueryNames.CORE);
+                break;
+
+            // the alias, read and answered with its own names of the extras
+            case COMMAND_LEGACY_ULTRAHUMAN_HEART_RATE_QUERY:
+                heartRateQueryHandler.onHeartRateQuery(context, intent, HeartRateQueryNames.LEGACY_ULTRAHUMAN);
+                break;
+
+            case COMMAND_DEVICES_QUERY:
+                heartRateQueryHandler.onDevicesQuery(context, intent);
+                break;
 
             case COMMAND_DEBUG_SEND_NOTIFICATION: {
                 if (!prefs.getBoolean(INTENT_API_ALLOW_DEBUG_COMMANDS, false)) {
@@ -376,6 +417,9 @@ public class IntentApiReceiver extends BroadcastReceiver {
         intentFilter.addAction(COMMAND_TRIGGER_DATABASE_EXPORT);
         intentFilter.addAction(COMMAND_TRIGGER_ZIP_EXPORT);
         intentFilter.addAction(COMMAND_SEND_WATCH_APP_MESSAGE);
+        intentFilter.addAction(COMMAND_HEART_RATE_QUERY);
+        intentFilter.addAction(COMMAND_LEGACY_ULTRAHUMAN_HEART_RATE_QUERY);
+        intentFilter.addAction(COMMAND_DEVICES_QUERY);
         intentFilter.addAction(COMMAND_DEBUG_SEND_NOTIFICATION);
         intentFilter.addAction(COMMAND_DEBUG_INCOMING_CALL);
         intentFilter.addAction(COMMAND_DEBUG_END_CALL);

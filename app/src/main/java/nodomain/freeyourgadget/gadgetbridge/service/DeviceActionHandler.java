@@ -1,10 +1,13 @@
 package nodomain.freeyourgadget.gadgetbridge.service;
 
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
+
+import androidx.core.content.IntentCompat;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,6 +21,7 @@ import nodomain.freeyourgadget.gadgetbridge.util.GBPrefs;
 import nodomain.freeyourgadget.gadgetbridge.activities.appmanager.config.DynamicAppConfig;
 import nodomain.freeyourgadget.gadgetbridge.capabilities.loyaltycards.LoyaltyCard;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCameraRemote;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.install.InstallManager;
 import nodomain.freeyourgadget.gadgetbridge.install.InstallSession;
@@ -350,6 +354,17 @@ public class DeviceActionHandler {
                     break;
                 }
                 deviceSupport.onSendWatchAppMessage(appId, payload);
+                break;
+            }
+            case ACTION_HEART_RATE_QUERY: {
+                final PendingIntent reply = IntentCompat.getParcelableExtra(intentCopy, EXTRA_HEART_RATE_REPLY, PendingIntent.class);
+                if (reply == null) {
+                    // the Intent API only passes on queries that carry one, so the intent was damaged on the way
+                    LOG.warn("Heart rate query without a reply");
+                    break;
+                }
+                deviceSupport.onHeartRateQuery(reply, intentCopy.getBooleanExtra(EXTRA_HEART_RATE_FRESH, true),
+                        HeartRateQueryNames.fromName(intentCopy.getStringExtra(EXTRA_HEART_RATE_NAMES)));
                 break;
             }
             case ACTION_SET_FM_FREQUENCY:

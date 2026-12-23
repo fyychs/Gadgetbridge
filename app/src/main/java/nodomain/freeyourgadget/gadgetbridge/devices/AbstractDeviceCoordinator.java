@@ -767,6 +767,12 @@ public abstract class AbstractDeviceCoordinator implements DeviceCoordinator {
     }
 
     @Override
+    public boolean supportsHeartRateQuery(@NonNull final GBDevice device) {
+        // a new reading on request needs a device support that implements it, any other device answers with its stored value
+        return false;
+    }
+
+    @Override
     public boolean supportsCachedAppManagement(@NonNull final GBDevice device) {
         try {
             return supportsAppsManagement(device) && getAppCacheDir() != null;

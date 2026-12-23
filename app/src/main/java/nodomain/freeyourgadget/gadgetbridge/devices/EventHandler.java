@@ -18,6 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.devices;
 
+import android.app.PendingIntent;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
@@ -31,6 +32,7 @@ import java.util.UUID;
 import nodomain.freeyourgadget.gadgetbridge.activities.appmanager.config.DynamicAppConfig;
 import nodomain.freeyourgadget.gadgetbridge.capabilities.loyaltycards.LoyaltyCard;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCameraRemote;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames;
 import nodomain.freeyourgadget.gadgetbridge.model.Alarm;
 import nodomain.freeyourgadget.gadgetbridge.model.CalendarEventSpec;
 import nodomain.freeyourgadget.gadgetbridge.model.CallSpec;
@@ -184,6 +186,19 @@ public interface EventHandler {
      * @param payload message for the app, its format is up to the app
      */
     void onSendWatchAppMessage(@NonNull String appId, @NonNull byte[] payload);
+
+    /**
+     * Another app asks for the current heart rate of the device, after the user allowed it and the device was chosen to
+     * answer. Only sent to a device whose coordinator says that it supports the query, see
+     * {@link DeviceCoordinator#supportsHeartRateQuery}, and that is connected. The device support answers through the
+     * PendingIntent, with {@link nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateResponder}, and
+     * answers exactly once.
+     *
+     * @param reply the PendingIntent that the asking app created
+     * @param fresh the app wants a new reading, not only the latest stored value
+     * @param names the names of the extras of the answer
+     */
+    void onHeartRateQuery(@NonNull PendingIntent reply, boolean fresh, @NonNull HeartRateQueryNames names);
 
     void onSetGpsLocation(@NonNull Location location);
 

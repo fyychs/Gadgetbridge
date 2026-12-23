@@ -88,6 +88,8 @@ public interface DeviceService extends EventHandler {
     String ACTION_SET_LED_COLOR = PREFIX + ".action.set_led_color";
     String ACTION_POWER_OFF = PREFIX + ".action.power_off";
     String ACTION_SEND_WATCH_APP_MESSAGE = PREFIX + ".action.send_watch_app_message";
+    // a query of another app for the heart rate, see EventHandler#onHeartRateQuery
+    String ACTION_HEART_RATE_QUERY = PREFIX + ".action.heart_rate_query";
     String ACTION_CAMERA_STATUS_CHANGE = PREFIX + ".action.camera_status_change";
     String ACTION_REQUEST_MUSIC_LIST = PREFIX + ".action.request_music_list";
     String ACTION_REQUEST_MUSIC_OPERATION = PREFIX + ".action.request_music_operation";
@@ -139,6 +141,12 @@ public interface DeviceService extends EventHandler {
     String EXTRA_LED_COLOR = "led_color";
     String EXTRA_WATCH_APP_ID = "watch_app_id";
     String EXTRA_WATCH_APP_PAYLOAD = "watch_app_payload";
+    // the PendingIntent of the asking app, the only way the answer goes out
+    String EXTRA_HEART_RATE_REPLY = "heart_rate_reply";
+    // boolean: the app wants a new reading, not only the stored value
+    String EXTRA_HEART_RATE_FRESH = "heart_rate_fresh";
+    // the name() of the HeartRateQueryNames to answer with, read back with HeartRateQueryNames.fromName
+    String EXTRA_HEART_RATE_NAMES = "heart_rate_names";
     String EXTRA_GPS_LOCATION = "gps_location";
     String EXTRA_CAMERA_EVENT = "event";
     String EXTRA_CAMERA_FILENAME = "filename";

@@ -19,6 +19,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.service
 
+import android.app.PendingIntent
 import android.bluetooth.BluetoothAdapter
 import android.content.Context
 import android.content.Intent
@@ -47,6 +48,9 @@ import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEvent
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCameraRemote
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator
 import nodomain.freeyourgadget.gadgetbridge.externalevents.CalendarReceiver
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateResponder
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateStatus
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.install.InstallItem
 import nodomain.freeyourgadget.gadgetbridge.install.InstallSession
@@ -202,6 +206,15 @@ abstract class AbstractDeviceSupport : DeviceSupport {
     override fun onSetLedColor(color: Int) {}
 
     override fun onSendWatchAppMessage(appId: String, payload: ByteArray) {}
+
+    /**
+     * A device support that can take a new reading overrides this, see
+     * [DeviceCoordinator.supportsHeartRateQuery]. Any other answers with what the device stored (status RECORDED, which
+     * the answer turns into NO_DATA if nothing is stored), so an app gets an answer from every device it may ask.
+     */
+    override fun onHeartRateQuery(reply: PendingIntent, fresh: Boolean, names: HeartRateQueryNames) {
+        HeartRateResponder.shared().sendWithStored(getContext(), getDevice(), reply, HeartRateStatus.RECORDED, names)
+    }
 
     /**
      * If the device can be turned off by sending a command, this method

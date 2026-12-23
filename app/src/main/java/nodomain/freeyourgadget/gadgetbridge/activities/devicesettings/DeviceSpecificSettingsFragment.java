@@ -116,6 +116,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.cards.DeviceCardLayout;
 import nodomain.freeyourgadget.gadgetbridge.devices.huami.HuamiConst;
 import nodomain.freeyourgadget.gadgetbridge.devices.miband.MiBandConst;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationService;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateLastRequest;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.BatteryConfig;
 import nodomain.freeyourgadget.gadgetbridge.model.CannedMessagesSpec;
@@ -1831,6 +1832,9 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             });
         }
 
+        // the line below the switch that lets other apps read the heart rate; does nothing on a screen without it
+        HeartRateLastRequest.show(this, prefs);
+
         if (deviceSpecificSettingsCustomizer != null) {
             deviceSpecificSettingsCustomizer.customizeSettings(this, prefs, rootKey);
         }
@@ -1952,6 +1956,10 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             }
             if (coordinator.supportsWatchAppMessages(device)) {
                 intentApiSubScreens.add(R.xml.devicesettings_watch_app_messages_third_party_apps);
+            }
+            // the switch of this device for the heart rate query of other apps (the global one is in the Intent API settings)
+            if (coordinator.supportsHeartRateMeasurement(device)) {
+                intentApiSubScreens.add(R.xml.devicesettings_heart_rate_third_party_apps);
             }
             deviceSpecificSettings.addRootScreen(
                     DeviceSpecificSettingsScreen.DEVELOPER,

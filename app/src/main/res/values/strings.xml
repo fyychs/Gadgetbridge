@@ -4799,6 +4799,14 @@
     <string name="intent_activity_sync_title">Activity sync</string>
     <string name="intent_api_allow_watch_app_messages_title">Allow messages to watch apps</string>
     <string name="intent_api_allow_watch_app_messages_summary">Allow other apps to send messages to apps installed on the watch via Intent API</string>
+    <string name="intent_api_heart_rate_title">Heart rate</string>
+    <string name="intent_api_allow_heart_rate_title">Allow heart rate queries</string>
+    <string name="intent_api_allow_heart_rate_summary">Every app on this phone can then ask for the devices that you allowed and for their heart rate via Intent API. Each device has its own switch.</string>
+    <string name="third_party_apps_heart_rate_title">Other apps may read the heart rate</string>
+    <string name="third_party_apps_heart_rate_summary">Every app on this phone that asks gets the current heart rate of this device, or the latest one it stored. Needs the heart rate switch of the Intent API.</string>
+    <string name="third_party_apps_heart_rate_last_title">Requests</string>
+    <string name="third_party_apps_heart_rate_last_none">No request yet</string>
+    <string name="third_party_apps_heart_rate_last_format">Last request: %1$s, %2$s</string>
     <string name="intent_api_allow_debug_commands_title">Allow Debug Commands</string>
     <string name="intent_api_allow_debug_commands_summary">Allow triggering debug menu commands via Intent API</string>
     <string name="intent_api_allow_global_settings_summary">Allow 3rd party apps to set global Gadgetbridge settings through intents. Please restart Gadgetbridge for this change to take effect.</string>

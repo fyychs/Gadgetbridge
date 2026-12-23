@@ -22,6 +22,7 @@ package nodomain.freeyourgadget.gadgetbridge.impl;
 
 import static nodomain.freeyourgadget.gadgetbridge.util.JavaExtensions.coalesce;
 
+import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
@@ -47,6 +48,7 @@ import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.activities.appmanager.config.DynamicAppConfig;
 import nodomain.freeyourgadget.gadgetbridge.capabilities.loyaltycards.LoyaltyCard;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCameraRemote;
+import nodomain.freeyourgadget.gadgetbridge.externalevents.heartrate.HeartRateQueryNames;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.MessagePrivacyMode;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationAppRepository;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationAppRules;
@@ -583,6 +585,15 @@ public class GBDeviceService implements DeviceService {
         Intent intent = createIntent().setAction(ACTION_SEND_WATCH_APP_MESSAGE)
                 .putExtra(EXTRA_WATCH_APP_ID, appId)
                 .putExtra(EXTRA_WATCH_APP_PAYLOAD, payload);
+        invokeService(intent);
+    }
+
+    @Override
+    public void onHeartRateQuery(@NonNull final PendingIntent reply, final boolean fresh, @NonNull final HeartRateQueryNames names) {
+        Intent intent = createIntent().setAction(ACTION_HEART_RATE_QUERY)
+                .putExtra(EXTRA_HEART_RATE_REPLY, reply)
+                .putExtra(EXTRA_HEART_RATE_FRESH, fresh)
+                .putExtra(EXTRA_HEART_RATE_NAMES, names.name());
         invokeService(intent);
     }
 
