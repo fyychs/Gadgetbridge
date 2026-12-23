@@ -1,3 +1,67 @@
+# Gadgetbridge with working Ultrahuman Ring AIR support
+
+This is a fork of [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge). It makes the Ultrahuman Ring AIR
+usable on firmware 02.01 without the official app. Everything else is Gadgetbridge as it is upstream.
+
+This fork is not affiliated with Gadgetbridge or with Ultrahuman. It is not a medical device.
+
+## What it adds for the ring
+
+- Syncs without error messages, and fetches only new records after a reconnect.
+- Stores plausible values: SpO2, HRV, heart rate, skin temperature and steps.
+- Measures the heart rate on demand and runs breathing sessions cleanly.
+- Records heart scans: 60 seconds of raw PPG as a CSV file, with labels, also at night, and shares all of them as one ZIP.
+- Estimates sleep from the ring's records.
+- Switches the battery mode: turbo, chill, critical.
+- Notices when the ring is not worn or no longer charging.
+- Lets other apps read the heart rate or control the ring only after you allowed it.
+
+It also changes five things outside the ring code, each as its own commit: no flicker on device cards during live heart
+rate, a faster sleep overlay, a "24 hours" widget that copes with sparse samples, heart rate queries in the Intent API,
+and an HRV status that compares nights with nights.
+
+## Limits
+
+- Tested with firmware 02.01.42.03 on hardware R1.62 only. Older firmware was not available for a test.
+- No firmware updates. They still need the official app.
+- Sleep is an estimate. Sleep and awake matched the official app in 96 % of the minutes of one night, the four sleep
+  stages in 60 %.
+- Heart scans are raw data with a rough pulse estimate. There is no rhythm analysis and no diagnosis.
+- SpO2 values are what the ring reports. They were not checked against a medical oximeter.
+- The ring keeps one connection. Use it with one phone at a time.
+- The critical battery mode was not checked on the ring.
+
+## How it was made
+
+The code was written largely with a coding agent, Claude Code by Anthropic, and checked against the physical ring. The
+protocol comes from Bluetooth logs of the ring, the log file and screens of the official app, and public notes. The
+official app was not decompiled.
+
+## Branches
+
+- `main`: this fork, with this README.
+- `ultrahuman-ring-air`: the same code without the README, as offered to Gadgetbridge.
+
+## Build
+
+There are no ready-made packages. Build it like Gadgetbridge:
+
+```
+./gradlew assembleMainlineDebug
+```
+
+The app has the same id as Gadgetbridge but another signature, so Android does not install it over an existing
+Gadgetbridge. Export your data there first, then uninstall it, install this build and import the data.
+
+## License
+
+AGPLv3 or later, like Gadgetbridge.
+
+The original README of Gadgetbridge follows. The downloads it links to are the original app and do not contain the
+changes of this fork.
+
+---
+
 Gadgetbridge is hosted on [codeberg.org](https://codeberg.org/Freeyourgadget/Gadgetbridge/).
 
 
