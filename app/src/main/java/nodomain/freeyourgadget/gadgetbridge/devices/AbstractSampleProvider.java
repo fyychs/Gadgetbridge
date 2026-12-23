@@ -56,6 +56,7 @@ import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.model.SleepSession;
 import nodomain.freeyourgadget.gadgetbridge.model.SleepStage;
+import nodomain.freeyourgadget.gadgetbridge.model.SleepStageLookup;
 import nodomain.freeyourgadget.gadgetbridge.util.DateTimeUtils;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
 
@@ -733,9 +734,12 @@ public abstract class AbstractSampleProvider<T extends AbstractActivitySample> i
             return;
         }
 
+        // built once for all samples: sleepKindAt scans every stage for each of them, which is slow with a lot of data
+        final SleepStageLookup sleepStages = SleepStageLookup.of(sleepSessions);
+
         if (!samples.isEmpty()) {
             for (final T sample : samples) {
-                final ActivityKind sleepType = sleepKindAt(sleepSessions, sample.getTimestamp() * 1000L);
+                final ActivityKind sleepType = sleepStages.kindAt(sample.getTimestamp() * 1000L);
                 if (sleepType != null) {
                     sample.setRawKind(toRawActivityKind(sleepType));
                     if (!keepIntensity) {
@@ -746,7 +750,7 @@ public abstract class AbstractSampleProvider<T extends AbstractActivitySample> i
         } else {
             for (int ts = firstWholeMinute(timestamp_from); ts <= timestamp_to; ts += 60) {
                 final T sample = createDummySample(ts);
-                final ActivityKind sleepType = sleepKindAt(sleepSessions, ts * 1000L);
+                final ActivityKind sleepType = sleepStages.kindAt(ts * 1000L);
                 if (sleepType != null) {
                     sample.setRawKind(toRawActivityKind(sleepType));
                     sample.setRawIntensity(ActivitySample.NOT_MEASURED);
@@ -767,8 +771,11 @@ public abstract class AbstractSampleProvider<T extends AbstractActivitySample> i
                 timestamp_to
         );
 
+        // built once for all minutes, as in the overlay above
+        final SleepStageLookup sleepStages = SleepStageLookup.of(sleepSessions);
+
         for (int ts = firstWholeMinute(timestamp_from); ts <= timestamp_to; ts += 60) {
-            final ActivityKind sleepKind = sleepKindAt(sleepSessions, ts * 1000L);
+            final ActivityKind sleepKind = sleepStages.kindAt(ts * 1000L);
             if (sleepKind == null) {
                 continue;
             }
@@ -789,6 +796,12 @@ public abstract class AbstractSampleProvider<T extends AbstractActivitySample> i
         return (timestamp + 59) / 60 * 60;
     }
 
+    /**
+     * The kind of the first sleep stage that contains the timestamp, or null if there is none.
+     * <p>
+     * This scans all stages, so it is for a single query. To query many timestamps, build a
+     * {@link SleepStageLookup} once instead, which returns the same result in O(log n) per query.
+     */
     @Nullable
     public static ActivityKind sleepKindAt(final List<SleepSession> sessions, final long timestampMillis) {
         for (SleepSession session : sessions) {

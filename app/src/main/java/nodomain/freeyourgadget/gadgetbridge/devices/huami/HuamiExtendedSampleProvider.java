@@ -30,6 +30,7 @@ import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.model.SleepSession;
+import nodomain.freeyourgadget.gadgetbridge.model.SleepStageLookup;
 
 public class HuamiExtendedSampleProvider extends AbstractSampleProvider<HuamiExtendedActivitySample> {
     public static final int TYPE_CUSTOM_UNSET = -1;
@@ -94,9 +95,11 @@ public class HuamiExtendedSampleProvider extends AbstractSampleProvider<HuamiExt
 
         if (!sleepSessions.isEmpty()) {
             // The device reports the sleep stage durations - overlay them
+            // built once for all samples, see AbstractSampleProvider#sleepKindAt
+            final SleepStageLookup sleepStages = SleepStageLookup.of(sleepSessions);
             for (final HuamiExtendedActivitySample sample : samples) {
                 final long ts = sample.getTimestamp() * 1000L;
-                final ActivityKind sleepType = sleepKindAt(sleepSessions, ts);
+                final ActivityKind sleepType = sleepStages.kindAt(ts);
                 if (sleepType != null) {
                     switch (sleepType) {
                         case DEEP_SLEEP:

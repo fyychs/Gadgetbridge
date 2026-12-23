@@ -16,7 +16,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.devices.gloryfit
 
-import nodomain.freeyourgadget.gadgetbridge.devices.AbstractSampleProvider
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericHeartRateSampleProvider
 import nodomain.freeyourgadget.gadgetbridge.devices.GloryFitStepsSampleProvider
 import nodomain.freeyourgadget.gadgetbridge.devices.SampleProvider
@@ -25,6 +24,7 @@ import nodomain.freeyourgadget.gadgetbridge.entities.GenericActivitySample
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample
+import nodomain.freeyourgadget.gadgetbridge.model.SleepStageLookup
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -150,8 +150,11 @@ open class GloryFitActivitySampleProvider(private val device: GBDevice, private 
             return
         }
 
+        // built once for all samples, see AbstractSampleProvider#sleepKindAt
+        val sleepStages = SleepStageLookup.of(sleepSessions)
+
         for (sample in samples) {
-            val sleepType = AbstractSampleProvider.sleepKindAt(sleepSessions, sample.timestamp * 1000L)
+            val sleepType = sleepStages.kindAt(sample.timestamp * 1000L)
             if (sleepType != null) {
                 sample.rawKind = sleepType.code
                 sample.rawIntensity = ActivitySample.NOT_MEASURED
