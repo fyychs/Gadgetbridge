@@ -3548,7 +3548,6 @@
     <string name="ultrahuman_breathing_start">시작</string>
     <string name="ultrahuman_breathing_stop">중지</string>
     <string name="ultrahuman_unhandled_error_response">처리되지 않은 응답 %2$#02x %3$#02x(작업 %1$#02x)</string>
-    <string name="ultrahuman_unhandled_operation_response">처리되지 않은 작업 응답 %s</string>
     <string name="huawei_stress_test_enable">자동 스트레스 테스트</string>
     <string name="huawei_stress_test_enable_summary">자동 스트레스 테스트 활성화 또는 비활성화</string>
     <string name="huawei_stress_no_calibration_data">초기 데이터 없음 - 먼저 보정</string>

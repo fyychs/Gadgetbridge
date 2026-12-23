@@ -4890,7 +4890,6 @@
     <string name="ultrahuman_breathing_start">Bắt đầu</string>
     <string name="ultrahuman_breathing_stop">Dừng</string>
     <string name="ultrahuman_unhandled_error_response">phản hồi chưa được xử lý %2$#02x %3$#02x cho thao tác %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">phản hồi thao tác chưa được xử lý %s</string>
     <string name="unit_celsius">℃</string>
     <string name="unit_fahrenheit">℉</string>
     <string name="unit_hours">giờ</string>

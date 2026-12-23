@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <SwitchPreferenceCompat
         android:defaultValue="false"
         android:icon="@drawable/ic_spo2"
@@ -14,4 +15,69 @@
         android:layout="@layout/preference_checkbox"
         android:summary="@string/pref_summary_datetime_syctimeonconnect"
         android:title="@string/pref_title_datetime_syctimeonconnect" />
+    <!-- no default value: the ring can't tell its mode, so it is unknown until the user chooses one -->
+    <ListPreference
+        android:entries="@array/ultrahuman_battery_mode"
+        android:entryValues="@array/ultrahuman_battery_mode_values"
+        android:icon="@drawable/ic_battery_saver"
+        android:key="ultrahuman_battery_mode"
+        android:title="@string/ultrahuman_battery_mode_title"
+        app:useSimpleSummaryProvider="true" />
+    <PreferenceCategory
+        android:title="@string/ultrahuman_night_scan_title"
+        app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_heartrate"
+            android:key="ultrahuman_night_scan_enabled"
+            android:layout="@layout/preference_checkbox"
+            android:summary="@string/ultrahuman_night_scan_enabled_summary"
+            android:title="@string/ultrahuman_night_scan_enabled_title" />
+        <nodomain.freeyourgadget.gadgetbridge.util.XTimePreference
+            android:defaultValue="23:00"
+            android:dependency="ultrahuman_night_scan_enabled"
+            android:icon="@drawable/ic_bedtime_on"
+            android:key="ultrahuman_night_scan_start"
+            android:title="@string/mi2_prefs_do_not_disturb_start" />
+        <nodomain.freeyourgadget.gadgetbridge.util.XTimePreference
+            android:defaultValue="07:00"
+            android:dependency="ultrahuman_night_scan_enabled"
+            android:icon="@drawable/ic_bedtime_off"
+            android:key="ultrahuman_night_scan_end"
+            android:title="@string/mi2_prefs_do_not_disturb_end" />
+        <!-- the number of scans is also the one of a series that starts when the user goes to sleep, which doesn't need the window -->
+        <ListPreference
+            android:defaultValue="6"
+            android:entries="@array/ultrahuman_night_scan_counts"
+            android:entryValues="@array/ultrahuman_night_scan_counts"
+            android:key="ultrahuman_night_scan_count"
+            android:title="@string/ultrahuman_night_scan_count_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="60"
+            android:entries="@array/ultrahuman_sleep_scan_delays"
+            android:entryValues="@array/ultrahuman_sleep_scan_delays_values"
+            android:key="ultrahuman_sleep_scan_delay"
+            android:title="@string/ultrahuman_sleep_scan_delay_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="45"
+            android:entries="@array/ultrahuman_sleep_scan_intervals"
+            android:entryValues="@array/ultrahuman_sleep_scan_intervals_values"
+            android:key="ultrahuman_sleep_scan_interval"
+            android:title="@string/ultrahuman_sleep_scan_interval_title"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+    <!-- off until the user turns it on: the ring is theirs, not that of any app on the phone -->
+    <PreferenceCategory
+        android:title="@string/ultrahuman_app_access_title"
+        app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_settings_remote"
+            android:key="ultrahuman_allow_app_control"
+            android:layout="@layout/preference_checkbox"
+            android:summary="@string/ultrahuman_allow_app_control_summary"
+            android:title="@string/ultrahuman_allow_app_control_title" />
+    </PreferenceCategory>
 </androidx.preference.PreferenceScreen>

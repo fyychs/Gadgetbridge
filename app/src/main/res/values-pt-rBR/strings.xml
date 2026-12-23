@@ -3803,7 +3803,6 @@
     <string name="earfun_header_connectivity">Qualidade de áudio e conectividade</string>
     <string name="earfun_header_system_settings">Configurações do sistema</string>
     <string name="huawei_voice_boost">Reforço de voz</string>
-    <string name="ultrahuman_unhandled_operation_response">resposta de operação não tratada %s</string>
     <string name="pref_display_enabled_title">Tela ativada</string>
     <string name="pref_display_enabled_summary">Ativar a tela no anel</string>
     <string name="pref_display_enabled_all_day_title">Ativada o dia todo</string>

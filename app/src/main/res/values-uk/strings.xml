@@ -3540,7 +3540,6 @@
     <string name="ultrahuman_breathing_start">Початок</string>
     <string name="ultrahuman_breathing_stop">Стій</string>
     <string name="ultrahuman_unhandled_error_response">необроблена відповідь %2$#02x %3$#02x для операції %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">відповідь на необроблену операцію %s</string>
     <string name="huawei_stress_test_enable">Автоматичний стрес-тест</string>
     <string name="huawei_stress_test_enable_summary">Увімкнути або вимкнути автоматичний стрес-тест</string>
     <string name="huawei_stress_no_calibration_data">Немає початкових даних – спочатку калібруйте</string>

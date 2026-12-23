@@ -3605,7 +3605,6 @@
     <string name="menuitem_water_time">Čas vody</string>
     <string name="menuitem_watch_storage_space">Sledovat úložiště</string>
     <string name="menuitem_bluetooth_scale_assistant">Asistent váhy Bluetooth</string>
-    <string name="ultrahuman_unhandled_operation_response">neznámá odpověď na operaci %s</string>
     <string name="pref_display_enabled_all_day_summary">Povolit displej celý den. Zakažte pro výběr určitých časů níže</string>
     <string name="pref_display_enabled_all_day_title">Povoleno celý den</string>
     <string name="pref_display_enabled_title">Displej povolen</string>

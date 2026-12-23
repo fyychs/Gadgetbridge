@@ -977,4 +977,22 @@ public class DeviceSettingsPreferenceConst {
     public static final String PREF_ROIDMI_F8_HIGH_CLEANING_TIME = "pref_roidmi_f8_high_cleaning_time";
     /** Read-only info: cumulative cleaning time in minutes (standard + high). */
     public static final String PREF_ROIDMI_F8_CLEANING_TIME = "pref_roidmi_f8_cleaning_time";
+
+    // Ultrahuman Ring AIR
+    /** The battery mode that the user chose last: turbo, chill or critical. Unset until then, as the ring can't tell its mode. */
+    public static final String PREF_ULTRAHUMAN_BATTERY_MODE = "ultrahuman_battery_mode";
+    /** Heart scans at night, in the time window below. */
+    public static final String PREF_ULTRAHUMAN_NIGHT_SCAN_ENABLED = "ultrahuman_night_scan_enabled";
+    /** Start of the night window, "HH:mm", 23:00 if unset. */
+    public static final String PREF_ULTRAHUMAN_NIGHT_SCAN_START = "ultrahuman_night_scan_start";
+    /** End of the night window, "HH:mm", 07:00 if unset. */
+    public static final String PREF_ULTRAHUMAN_NIGHT_SCAN_END = "ultrahuman_night_scan_end";
+    /** Number of scans per night, 1 to 8, 6 if unset. The series started by "I'm going to sleep" uses it as well. */
+    public static final String PREF_ULTRAHUMAN_NIGHT_SCAN_COUNT = "ultrahuman_night_scan_count";
+    /** Minutes from "I'm going to sleep" to the first scan of the series, 60 if unset. */
+    public static final String PREF_ULTRAHUMAN_SLEEP_SCAN_DELAY = "ultrahuman_sleep_scan_delay";
+    /** Minutes between two scans of that series, 45 if unset. */
+    public static final String PREF_ULTRAHUMAN_SLEEP_SCAN_INTERVAL = "ultrahuman_sleep_scan_interval";
+    /** Other apps may send the ring's control actions (airplane mode, exercise, heart scans, scan series). Off if unset. */
+    public static final String PREF_ULTRAHUMAN_ALLOW_APP_CONTROL = "ultrahuman_allow_app_control";
 }

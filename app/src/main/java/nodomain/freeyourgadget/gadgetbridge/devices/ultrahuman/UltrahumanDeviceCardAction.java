@@ -22,6 +22,7 @@ import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -101,12 +102,17 @@ public class UltrahumanDeviceCardAction implements DeviceCardAction {
         if (IntentClass != null) {
             intent.setClass(context, IntentClass);
             if (AbstractGBActivity.class.isAssignableFrom(IntentClass)) {
+                // the screen needs the device for its export directory and to match the updates of this ring
+                intent.putExtra(GBDevice.EXTRA_DEVICE, device);
                 context.startActivity(intent);
                 return;
             }
         }
 
-        context.sendBroadcast(intent);
+        // A local broadcast reaches this app only. Other apps send the same actions as normal broadcasts, which the device
+        // support only accepts if the user allowed it in the settings of the ring (see UltrahumanAppAccess). This is the user
+        // tapping the card, so it needs no such switch.
+        LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
     }
 
     @Override

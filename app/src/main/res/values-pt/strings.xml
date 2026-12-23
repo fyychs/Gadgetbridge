@@ -4255,7 +4255,6 @@
     <string name="ultrahuman_airplane_mode_question">Ativar modo avião?</string>
     <string name="ultrahuman_airplane_mode_title">modo avião</string>
     <string name="ultrahuman_unhandled_error_response">resposta não tratada %2$#02x %3$#02x para a operação %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">resposta de operação não tratada %s</string>
     <string name="unit_hours">h</string>
     <string name="unit_percentage">%</string>
     <string name="unit_ml_kg_min">ml/kg/min</string>

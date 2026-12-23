@@ -3453,7 +3453,6 @@
     <string name="ultrahuman_breathing_title">Respiration</string>
     <string name="ultrahuman_breathing_start">Commencer</string>
     <string name="ultrahuman_unhandled_error_response">réponse non gérée %2$#02x %3$#02x pour l’opération %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">réponse d’opération non gérée %1$s</string>
     <string name="huawei_stress_test_enable">Test de résistance automatique</string>
     <string name="huawei_stress_test_enable_summary">Activer ou désactiver le test de stress automatique</string>
     <string name="huawei_stress_no_calibration_data">Pas de données initiales - à calibrer d’abord</string>

@@ -436,6 +436,10 @@
             android:label="@string/devicetype_ultrahuma_ring_air"
             android:parentActivityName=".activities.ControlCenterv2" />
         <activity
+            android:name=".devices.ultrahuman.UltrahumanHeartScanActivity"
+            android:label="@string/ultrahuman_heart_scan_title"
+            android:parentActivityName=".activities.ControlCenterv2" />
+        <activity
             android:name=".devices.generic_scale.GenericWeightScaleMeasurementActivity"
             android:label="@string/devicetype_generic_weight_scale"
             android:parentActivityName=".activities.ControlCenterv2" />

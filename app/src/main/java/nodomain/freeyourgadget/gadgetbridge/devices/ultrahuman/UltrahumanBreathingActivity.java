@@ -36,7 +36,6 @@ import java.util.Calendar;
 import java.util.Locale;
 
 import lineageos.weather.util.TemperatureUtils;
-import nodomain.freeyourgadget.gadgetbridge.BuildConfig;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.activities.AbstractGBActivity;
@@ -45,6 +44,10 @@ import nodomain.freeyourgadget.gadgetbridge.model.TemperatureUnit;
 
 // TODO: updates when multiple devices are active
 // TODO: polish and localize the GUI
+/**
+ * The screen of the breathing exercise: it starts and stops the breathing mode of the ring and shows what the ring streams
+ * during it (heart rate, HRV, temperature). The buttons send the exercise action as a local broadcast to the device support.
+ */
 public class UltrahumanBreathingActivity extends AbstractGBActivity {
     private static final Logger LOG = LoggerFactory.getLogger(UltrahumanBreathingActivity.class);
     private final ExerciseUpdateReceiver UpdateReceiver = new ExerciseUpdateReceiver();
@@ -57,6 +60,10 @@ public class UltrahumanBreathingActivity extends AbstractGBActivity {
 
     private TextView UiBatGadget;
     private TemperatureUnit temperatureUnit;
+
+    // last mode reported by the ring, -1 if unknown. Leaving the screen needs it: the breathing mode only ends on the stop
+    // command, a ring was seen in it for hours after the screen was left.
+    private int LatestMode = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,19 +94,26 @@ public class UltrahumanBreathingActivity extends AbstractGBActivity {
         Button temperatureUom = findViewById(R.id.ultrahuman_exercise_temperature_uom);
         temperatureUom.setText("");
 
+        // asks the ring for its mode, which may be breathing already from an earlier visit of the screen. The reply
+        // arrives as an update and sets LatestMode.
         changeExercise(UltrahumanExercise.CHECK);
     }
 
     private void changeExercise(UltrahumanExercise exercise) {
         LOG.info("changeExercise {}", exercise);
+        // a local broadcast: it reaches the device support of this app only, and the one that another app sends needs a switch
         final Intent intent = new Intent(UltrahumanConstants.ACTION_CHANGE_EXERCISE);
-        intent.setPackage(BuildConfig.APPLICATION_ID);
         intent.putExtra(UltrahumanConstants.EXTRA_EXERCISE, exercise.Code);
-        getApplicationContext().sendBroadcast(intent);
+        LocalBroadcastManager.getInstance(getApplicationContext()).sendBroadcast(intent);
     }
 
     @Override
     public void onDestroy() {
+        // not for a rotation: the ring would stay in the breathing mode and keep streaming after leaving the screen
+        if (isFinishing() && LatestMode == UltrahumanConstants.MODE_BREATHING) {
+            changeExercise(UltrahumanExercise.BREATHING_STOP);
+        }
+
         LocalBroadcastManager.getInstance(getApplicationContext()).unregisterReceiver(UpdateReceiver);
         super.onDestroy();
     }
@@ -121,6 +135,8 @@ public class UltrahumanBreathingActivity extends AbstractGBActivity {
             UltrahumanExerciseData data = (UltrahumanExerciseData) intent.getSerializableExtra(DeviceService.EXTRA_REALTIME_SAMPLE);
 
             if (data != null) {
+                LatestMode = data.Exercise;
+
                 String exercise = String.format(Locale.ROOT, "[%02x]", 0xFF & data.Exercise);
                 UiStatus.setText(exercise);
 

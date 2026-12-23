@@ -17,23 +17,28 @@
 package nodomain.freeyourgadget.gadgetbridge.service.devices.ultrahuman
 
 import android.bluetooth.BluetoothGattCharacteristic
-import nodomain.freeyourgadget.gadgetbridge.devices.ultrahuman.UltrahumanConstants
 import nodomain.freeyourgadget.gadgetbridge.service.btle.actions.ConditionalWriteAction
 import nodomain.freeyourgadget.gadgetbridge.util.DateTimeUtils
+import java.util.TimeZone
 
-/** calculate date/time on the fly to avoid setting an outdated value */
-class UltrahumanWriteTime(characteristic: BluetoothGattCharacteristic) :
-    ConditionalWriteAction(characteristic) {
+/**
+ * Calculate date/time on the fly to avoid setting an outdated value.
+ * The firmware revision is also looked up on the fly because it is only read from the
+ * Device Information service while the connection is being initialized.
+ *
+ * The form of the command depends on that firmware: from 02.01 on it carries the UTC offset, before that only the
+ * time, see [UltrahumanCommands.setTime]. The ring answers by echoing what it was set to.
+ */
+class UltrahumanWriteTime(
+    characteristic: BluetoothGattCharacteristic,
+    private val firmwareRevision: () -> String?
+) : ConditionalWriteAction(characteristic) {
     override fun checkCondition(): ByteArray {
         val epoc: Long = DateTimeUtils.getEpochSeconds()
+        // total offset including DST, in seconds. Whether the ring wants DST signaled otherwise is not known, see
+        // UltrahumanCommands.setTimeExtended.
+        val utcOffset: Int = TimeZone.getDefault().getOffset(epoc * 1000L) / 1000
 
-        val value = byteArrayOf(
-            UltrahumanConstants.OPERATION_SETTIME,
-            (epoc and 0xff).toByte(),
-            ((epoc shr 8) and 0xff).toByte(),
-            ((epoc shr 16) and 0xff).toByte(),
-            ((epoc shr 24) and 0xff).toByte()
-        )
-        return value
+        return UltrahumanCommands.setTime(epoc, utcOffset, firmwareRevision())
     }
 }

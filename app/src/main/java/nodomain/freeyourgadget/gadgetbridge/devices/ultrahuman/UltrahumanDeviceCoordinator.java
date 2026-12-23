@@ -36,9 +36,9 @@ import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCardAction;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericHeartRateSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericHrvValueSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericSpo2SampleProvider;
-import nodomain.freeyourgadget.gadgetbridge.devices.GenericStressSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.GenericTemperatureSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.SampleProvider;
+import nodomain.freeyourgadget.gadgetbridge.devices.SleepSessionProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.TimeSampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.devices.ultrahuman.samples.UltrahumanActivitySampleProvider;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
@@ -48,34 +48,42 @@ import nodomain.freeyourgadget.gadgetbridge.model.HeartRateSample;
 import nodomain.freeyourgadget.gadgetbridge.model.HrvSummarySample;
 import nodomain.freeyourgadget.gadgetbridge.model.HrvValueSample;
 import nodomain.freeyourgadget.gadgetbridge.model.Spo2Sample;
-import nodomain.freeyourgadget.gadgetbridge.model.StressSample;
 import nodomain.freeyourgadget.gadgetbridge.model.TemperatureSample;
 import nodomain.freeyourgadget.gadgetbridge.service.DeviceSupport;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.ultrahuman.UltrahumanDeviceSupport;
 import nodomain.freeyourgadget.gadgetbridge.util.GBPrefs;
 import nodomain.freeyourgadget.gadgetbridge.util.preferences.DevicePrefs;
 
+/**
+ * Coordinator of the Ultrahuman Ring AIR. It stays experimental: it was checked on firmware 02.01.42.03 only, and
+ * firmware before 02.01 was not available for testing. Sleep comes from an estimate of the history records, as the ring
+ * does not classify it, and there is no stress value, as the byte that looked like one is the HRV.
+ */
 public class UltrahumanDeviceCoordinator extends AbstractBLEDeviceCoordinator {
     @Override
     protected void applyDefaultPreferences(final DevicePrefs devicePreferences, final SharedPreferences.Editor editor) {
         // a low powered BLE gadget with gadget initiated connections
         editor.putBoolean(DeviceSettingsPreferenceConst.PREF_CONNECTION_PRIORITY_LOW_POWER, true);
+        // when another app such as the official one connects the ring, Android starts Gadgetbridge, which then joins that
+        // connection and also receives the replies to the other app's commands, see UltrahumanDeviceSupport
         editor.putBoolean(GBPrefs.DEVICE_CONNECT_BACK, true);
         editor.putBoolean(GBPrefs.DEVICE_AUTO_RECONNECT, true);
 
         // the gadget loses it's clock when the battery is low
         editor.putBoolean(DeviceSettingsPreferenceConst.PREF_TIME_SYNC, true);
 
-        // O2 measurement with smart rings is still work in progress
+        // O2 measurement with smart rings is still work in progress. The official app has no switch for it, so nothing is
+        // sent to the ring unless this is turned on or changed, see UltrahumanDeviceSupport
         editor.putBoolean(DeviceSettingsPreferenceConst.PREF_SPO2_ALL_DAY_MONITORING, false);
     }
 
     @NonNull
     @Override
     public List<DeviceCardAction> getCustomActions() {
-        List<DeviceCardAction> list = new ArrayList<>(2);
+        List<DeviceCardAction> list = new ArrayList<>(3);
         list.add(new UltrahumanDeviceCardAction("ultrahuman_airplane", R.drawable.ic_flight, R.string.ultrahuman_airplane_mode_title, R.string.ultrahuman_airplane_mode_question, UltrahumanConstants.ACTION_AIRPLANE_MODE));
         list.add(new UltrahumanDeviceCardAction("ultrahuman_breathing", R.drawable.ic_pulmonology, R.string.ultrahuman_breathing_title, UltrahumanBreathingActivity.class));
+        list.add(new UltrahumanDeviceCardAction("ultrahuman_heart_scan", R.drawable.ic_heartrate, R.string.ultrahuman_heart_scan_title, UltrahumanHeartScanActivity.class));
         return list;
     }
 
@@ -135,11 +143,6 @@ public class UltrahumanDeviceCoordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
-    public TimeSampleProvider<? extends StressSample> getStressSampleProvider(GBDevice device, DaoSession session) {
-        return new GenericStressSampleProvider(device, session);
-    }
-
-    @Override
     protected Pattern getSupportedDeviceName() {
         return Pattern.compile("^UH_[0-9A-F]{12}$");
     }
@@ -180,6 +183,12 @@ public class UltrahumanDeviceCoordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
+    public boolean supportsHeartRateQuery(@NonNull final GBDevice device) {
+        // the support takes a new reading, the way the heart button of the device card does
+        return true;
+    }
+
+    @Override
     public boolean supportsHrvMeasurement(@NonNull final GBDevice device) {
         return true;
     }
@@ -196,7 +205,17 @@ public class UltrahumanDeviceCoordinator extends AbstractBLEDeviceCoordinator {
 
     @Override
     public boolean supportsSleepMeasurement(@NonNull GBDevice device) {
-        return false;
+        // from the estimate, see getSleepSessionProvider
+        return true;
+    }
+
+    @NonNull
+    @Override
+    public SleepSessionProvider getSleepSessionProvider(@NonNull final GBDevice device, @NonNull final DaoSession session) {
+        // The ring does not classify sleep, so the estimate is its only source of sleep and not an experimental setting.
+        // It is made from the history records with the existing SleepStageEstimator. Its parameters were chosen once, on one
+        // night compared with the official app, and are not tuned to later nights.
+        return new UltrahumanEstimatedSleepSessionProvider(device, session);
     }
 
     @Override
@@ -221,7 +240,8 @@ public class UltrahumanDeviceCoordinator extends AbstractBLEDeviceCoordinator {
 
     @Override
     public boolean supportsStressMeasurement(@NonNull GBDevice device) {
-        return true;
+        // byte 28 of the history records is the HRV SDNN, not a stress value
+        return false;
     }
 
     @Override

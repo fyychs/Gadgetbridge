@@ -3663,7 +3663,6 @@
     <string name="ultrahuman_breathing_start">Начать</string>
     <string name="ultrahuman_breathing_stop">Стоп</string>
     <string name="ultrahuman_unhandled_error_response">получен необработанный код ответа %2$#02x %3$#02x для операции %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">получен необработанный код ответа %s</string>
     <string name="huawei_stress_calibrate_information">Для достижения оптимальных результатов отдохните перед началом теста и оставайтесь неподвижными во время его проведения. \n Убедитесь, что устройство плотно зафиксировано, экран обращен вверх, а сенсор находится в прямом контакте с вашей кожей.</string>
     <string name="huawei_stress_calibrate_start">Начать</string>
     <string name="huawei_stress_calibrate_finish">Завершить</string>

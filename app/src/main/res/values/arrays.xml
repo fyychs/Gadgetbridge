@@ -5528,4 +5528,51 @@
         <item>repebble</item>
     </string-array>
 
+    <string-array name="ultrahuman_battery_mode">
+        <item>@string/ultrahuman_battery_mode_turbo</item>
+        <item>@string/ultrahuman_battery_mode_chill</item>
+        <item>@string/ultrahuman_battery_mode_critical</item>
+    </string-array>
+    <string-array name="ultrahuman_battery_mode_values" translatable="false">
+        <item>turbo</item>
+        <item>chill</item>
+        <item>critical</item>
+    </string-array>
+    <string-array name="ultrahuman_sleep_scan_delays">
+        <item>@string/minutes_30</item>
+        <item>@string/minutes_45</item>
+        <item>@string/minutes_60</item>
+        <item>@string/minutes_90</item>
+        <item>@string/minutes_120</item>
+    </string-array>
+    <string-array name="ultrahuman_sleep_scan_delays_values" translatable="false">
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="ultrahuman_sleep_scan_intervals">
+        <item>@string/minutes_30</item>
+        <item>@string/minutes_45</item>
+        <item>@string/minutes_60</item>
+        <item>@string/minutes_90</item>
+    </string-array>
+    <string-array name="ultrahuman_sleep_scan_intervals_values" translatable="false">
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>90</item>
+    </string-array>
+    <string-array name="ultrahuman_night_scan_counts" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
 </resources>

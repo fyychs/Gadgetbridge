@@ -1,184 +1,258 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Every row has a fixed share of the width: the texts and buttons size themselves (autoSizeTextType)
+     and must not decide how much room they take, otherwise the right-hand column with the status
+     and the Stop button is pushed off the screen at high densities. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <GridLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:columnCount="2">
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/ultrahuman_exercise_time"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_rowSpan="3"
-            android:layout_gravity="fill"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:text="00:00:00" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_batGadget"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="100 %" />
+            <TextView
+                android:id="@+id/ultrahuman_exercise_time"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:text="00:00:00" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_type"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:enabled="true"
-            android:text="DT" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_batAndroid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_batGadget"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="100 %" />
 
-        <TextView
-            android:id="@+id/ultrahuman_exercise_hr_current"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_rowSpan="3"
-            android:layout_gravity="fill"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:text="80" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:clickable="false"
+                    android:enabled="true"
+                    android:text="DT" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hr_max"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_batAndroid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:clickable="false"
+                    android:enabled="false"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hr_uom"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:text="BPM" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hr_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="" />
+            <TextView
+                android:id="@+id/ultrahuman_exercise_hr_current"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:text="80" />
 
-        <TextView
-            android:id="@+id/ultrahuman_exercise_temperature_current"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_rowSpan="3"
-            android:layout_gravity="fill"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:gravity="center"
-            android:text="36.000" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_temperature_max"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hr_max"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_temperature_uom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:text="@string/unit_celsius" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hr_uom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:clickable="false"
+                    android:text="BPM" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_temperature_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hr_min"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <TextView
-            android:id="@+id/ultrahuman_exercise_hrv_current"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_rowSpan="3"
-            android:layout_gravity="fill"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:gravity="center"
-            android:text="120" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hrv_max"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+            <TextView
+                android:id="@+id/ultrahuman_exercise_temperature_current"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:autoSizeTextType="uniform"
+                android:clickable="false"
+                android:gravity="center"
+                android:text="36.000" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hrv_uom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:clickable="false"
-            android:text="ms" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_hrv_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_temperature_max"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_start1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_rowSpan="3"
-            android:layout_gravity="fill"
-            android:autoSizeTextType="uniform"
-            android:text="@string/start"
-            app:icon="@drawable/ic_play" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_temperature_uom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:clickable="false"
+                    android:text="@string/unit_celsius" />
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_connection"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false"
-            android:text="" />
+                <Button
+                    android:id="@+id/ultrahuman_exercise_temperature_min"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_stop1"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:text="@string/stop" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/ultrahuman_exercise_stop2"
-            android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/ultrahuman_exercise_hrv_current"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:autoSizeTextType="uniform"
+                android:clickable="false"
+                android:gravity="center"
+                android:text="120" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hrv_max"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="" />
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hrv_uom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:clickable="false"
+                    android:text="ms" />
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_hrv_min"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autoSizeTextType="uniform"
-            android:enabled="false" />
-    </GridLayout>
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/ultrahuman_exercise_start1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:autoSizeTextType="uniform"
+                android:text="@string/start"
+                app:icon="@drawable/ic_play" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_connection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="" />
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_stop1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:text="@string/stop" />
+
+                <Button
+                    android:id="@+id/ultrahuman_exercise_stop2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:enabled="false"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>

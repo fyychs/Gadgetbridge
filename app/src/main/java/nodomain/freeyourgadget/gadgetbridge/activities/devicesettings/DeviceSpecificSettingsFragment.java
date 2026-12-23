@@ -950,6 +950,16 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         addPreferenceHandlerFor(PREF_BATTERY_POLLING_ENABLE);
         addPreferenceHandlerFor(PREF_BATTERY_POLLING_INTERVAL);
         addPreferenceHandlerFor(PREF_TIME_SYNC);
+        // The Ultrahuman settings that the device support acts on when they change, through onSendConfiguration: the battery
+        // mode is sent to the ring, the scan settings make the scans plan again. PREF_ULTRAHUMAN_ALLOW_APP_CONTROL is not
+        // listed because nothing has to happen when it changes: the device support reads it when another app sends an action.
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_BATTERY_MODE);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_NIGHT_SCAN_ENABLED);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_NIGHT_SCAN_START);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_NIGHT_SCAN_END);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_NIGHT_SCAN_COUNT);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_SLEEP_SCAN_DELAY);
+        addPreferenceHandlerFor(PREF_ULTRAHUMAN_SLEEP_SCAN_INTERVAL);
 
         addPreferenceHandlerFor(PREF_BLUETOOTH_CALLS_ENABLED);
         addPreferenceHandlerFor(PREF_DISPLAY_CALLER);

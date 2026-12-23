@@ -3610,7 +3610,6 @@
     <string name="menuitem_watch_storage_space">Przestrzeń dyskowa zegarka</string>
     <string name="menuitem_water_time">Czas wody</string>
     <string name="menuitem_bluetooth_scale_assistant">Asystent wagi Bluetooth</string>
-    <string name="ultrahuman_unhandled_operation_response">nieobsługiwana operacja odpowiedź %1$s</string>
     <string name="pref_display_enabled_title">Wyświetlacz włączony</string>
     <string name="pref_display_enabled_summary">Włącz wyświetlacz na pierścieniu</string>
     <string name="pref_display_enabled_all_day_title">Włączony przez cały dzień</string>

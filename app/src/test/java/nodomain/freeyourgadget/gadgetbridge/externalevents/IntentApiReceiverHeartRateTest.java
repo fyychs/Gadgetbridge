@@ -19,6 +19,7 @@ package nodomain.freeyourgadget.gadgetbridge.externalevents;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.ArgumentMatchers.any;
@@ -216,6 +217,28 @@ public class IntentApiReceiverHeartRateTest extends TestBase {
         assertEquals(1, answers.size());
         assertEquals("RECORDED", answers.get(0).getStringExtra("status"));
         assertNull(nextStartedService());
+    }
+
+    @Test
+    public void aDeviceThatCanTakeAReadingGetsTheQueryAndAnswersItself() throws Exception {
+        final GBDevice ring = new GBDevice(RING, "UH_001122334455", null, null, DeviceType.ULTRAHUMAN_RING_AIR);
+        ring.setState(GBDevice.State.INITIALIZED);
+        registerDevices(ring);
+        allowGlobally();
+        allowDevice(RING);
+        final PendingIntent reply = reply(ownUid + 1, ASKER);
+
+        receiver.onReceive(getContext(), heartRateQuery(reply, true, null));
+
+        // no answer here, the device support answers
+        assertTrue(answers.isEmpty());
+        final Intent forwarded = nextStartedService();
+        assertNotNull(forwarded);
+        assertEquals(DeviceService.ACTION_HEART_RATE_QUERY, forwarded.getAction());
+        assertSame(reply, forwarded.getParcelableExtra(DeviceService.EXTRA_HEART_RATE_REPLY));
+        assertTrue(forwarded.getBooleanExtra(DeviceService.EXTRA_HEART_RATE_FRESH, false));
+        assertEquals("CORE", forwarded.getStringExtra(DeviceService.EXTRA_HEART_RATE_NAMES));
+        assertEquals(ASKER, devicePrefs(RING).getString(HeartRatePrefs.THIRD_PARTY_APPS_HEART_RATE_LAST_ASKER, null));
     }
 
     @Test

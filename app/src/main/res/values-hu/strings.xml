@@ -3451,7 +3451,6 @@
     <string name="menuitem_running_calculator">Futáskalkulátor</string>
     <string name="menuitem_bluetooth_scale_assistant">Bluetooth mérlegasszisztens</string>
     <string name="menuitem_real_time_heart_rate">Valós idejű pulzusszám</string>
-    <string name="ultrahuman_unhandled_operation_response">nem kezelt művelet válasza: %s</string>
     <string name="pref_display_enabled_all_day_title">Egész nap engedélyezve</string>
     <string name="pref_display_enabled_summary">Gyűrűn történő kijelzés engedélyezése</string>
     <string name="pref_display_enabled_title">Kijelzés engedélyezve</string>

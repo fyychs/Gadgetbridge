@@ -3443,7 +3443,6 @@
     <string name="menuitem_running_calculator">Laufrechner</string>
     <string name="menuitem_real_time_heart_rate">Echtzeit-Herzfrequenz</string>
     <string name="menuitem_water_time">Trinkzeit</string>
-    <string name="ultrahuman_unhandled_operation_response">Unbehandelte Antwort auf Vorgang: %1$s</string>
     <string name="menuitem_watch_storage_space">Smartwatch-Speicher</string>
     <string name="pref_display_enabled_summary">Anzeige am Ring aktivieren</string>
     <string name="pref_display_enabled_all_day_summary">Anzeige den ganzen Tag aktivieren. Zum Auswählen bestimmter Zeiten unten deaktivieren</string>

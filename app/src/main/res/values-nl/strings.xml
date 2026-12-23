@@ -3614,7 +3614,6 @@
     <string name="pref_display_enabled_summary">Schakel het scherm op de ring in</string>
     <string name="ultrahuman_unhandled_error_response">onbekende antwoordcode %2$#02x %3$#02x voor operatie %1$#02x ontvangen</string>
     <string name="swimming_stroke">Schoolslag</string>
-    <string name="ultrahuman_unhandled_operation_response">onbekende werking-antwoord %s</string>
     <string name="workout_swings">Schommel</string>
     <string name="menuitem_calculator">Rekenmachine</string>
     <string name="swim_style_drill">Oefening</string>

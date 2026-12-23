@@ -3592,7 +3592,6 @@
     <string name="menuitem_watch_storage_space">手表存储空间</string>
     <string name="menuitem_water_time">水上时间</string>
     <string name="menuitem_bluetooth_scale_assistant">蓝牙量表助手</string>
-    <string name="ultrahuman_unhandled_operation_response">未处理的操作响应 %1$s</string>
     <string name="pref_display_enabled_title">已启用显示</string>
     <string name="pref_display_enabled_summary">启用戒指上的显示屏</string>
     <string name="pref_display_enabled_all_day_title">全天开启</string>

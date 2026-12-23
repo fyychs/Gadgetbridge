@@ -3653,7 +3653,6 @@
     <string name="pairing_even_realities_g1_bottom_hint">Sul tuo dispositivo Android appariranno diverse finestre di dialogo di associazione. In caso contrario, guarda nel pannello delle notifiche e accetta la richiesta di accoppiamento. Sia la lente sinistra che quella destra dovranno essere associate.</string>
     <string name="activity_type_diving">Tuffi</string>
     <string name="ultrahuman_unhandled_error_response">risposta inaspettata %2$#02x %3$#02x per l\'operazione %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">risposta operazione inaspettata %s</string>
     <string name="weather_condition_shower_snow">pioggia di neve</string>
     <string name="menuitem_water_time">Tempo in acqua</string>
     <string name="pref_display_enabled_all_day_summary">Abilita il display per tutto il giorno. Disabilita per selezionare orari specifici qui sotto</string>

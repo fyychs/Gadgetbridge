@@ -3451,7 +3451,6 @@
     <string name="ultrahuman_breathing_start">தொடங்கு</string>
     <string name="ultrahuman_breathing_stop">நிறுத்து</string>
     <string name="ultrahuman_unhandled_error_response">செயல்படாத பதில் %2$#02x %3$#02x செயல்பாட்டிற்கு %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">தடையற்ற செயல்பாட்டு பதில் %s</string>
     <string name="huawei_stress_test_enable">தானியங்கி அழுத்த சோதனை</string>
     <string name="huawei_stress_test_enable_summary">தானியங்கி அழுத்த சோதனையை இயக்கவும் அல்லது முடக்கவும்</string>
     <string name="huawei_stress_no_calibration_data">ஆரம்ப தரவு இல்லை - முதலில் அளவீடு செய்யுங்கள்</string>
